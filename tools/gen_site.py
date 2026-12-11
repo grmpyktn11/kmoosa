@@ -14,6 +14,9 @@ OUT = os.path.dirname(HERE)
 
 from projects_data import PROJECTS
 
+# Teaching tools go last, in their own section of the gallery.
+PROJECTS = [p for p in PROJECTS if not p.get('teach')] + [p for p in PROJECTS if p.get('teach')]
+
 # A demo video wins over a still. Drop video/<slug>.mp4 (and video/<slug>.jpg as
 # its poster) in and media() picks it up; a project with a `yt` id in
 # projects_data.py embeds that YouTube video instead. Otherwise the still in
@@ -163,18 +166,32 @@ def detail(i, p):
            nslug=nxt['slug'], ntitle=nxt['title']) + FOOT
 
 
-def gallery():
-    tiles = []
-    for p in PROJECTS:
-        tiles.append('''      <a class="tile" href="project-{slug}.html" style="view-transition-name:card-{slug}">
+def tile(p):
+    return '''      <a class="tile" href="project-{slug}.html" style="view-transition-name:card-{slug}">
         <div class="ico" aria-hidden="true">{kao}</div>
         <h3>{title}</h3>
         <div class="yr">{year} &middot; {kind}{demo}</div>
         <div class="stack">{stack}</div>
         <p>{blurb}</p>
         <div class="go">OPEN &rarr;</div>
-      </a>'''.format(demo=' <span class="demo">&#9654; DEMO</span>' if has_video(p) else '', **p))
-    return '\n\n'.join(tiles)
+      </a>'''.format(demo=' <span class="demo">&#9654; DEMO</span>' if has_video(p) else '', **p)
+
+
+def gallery():
+    main = '\n\n'.join(tile(p) for p in PROJECTS if not p.get('teach'))
+    teach = [p for p in PROJECTS if p.get('teach')]
+    if not teach:
+        return main
+    return (main + '''
+
+    </div>
+
+    <h2>TEACHING TOOLS</h2>
+    <p class="small">Small demos I built to teach friends and classmates how things work.</p>
+
+    <div class="grid">
+
+''' + '\n\n'.join(tile(p) for p in teach))
 
 
 # ---- write the detail pages ----
@@ -186,7 +203,7 @@ for i, p in enumerate(PROJECTS):
 gpath = os.path.join(OUT, 'projects.html')
 g = io.open(gpath, encoding='utf-8').read()
 start = g.index('<div class="grid">') + len('<div class="grid">')
-end = g.index('    </div>\n\n  </main>')
+end = g.rindex('    </div>\n\n  </main>')
 g = g[:start] + '\n\n' + gallery() + '\n\n' + g[end:]
 io.open(gpath, 'w', encoding='utf-8').write(g)
 

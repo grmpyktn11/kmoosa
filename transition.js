@@ -56,8 +56,8 @@
      would otherwise strip before the grow-in animation had run. */
   addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
 
-  var grid = document.querySelector('.grid');
-  if (!grid || reduce) return;
+  var grids = [].slice.call(document.querySelectorAll('.grid'));
+  if (!grids.length || reduce) return;
 
   var PAW = [
     '⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣤⣤⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀',
@@ -77,15 +77,15 @@
     '⠀⠀⢸⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡇⠀⠀'
   ].join('\n');
 
-  var tiles = [].slice.call(grid.querySelectorAll('.tile'));
+  var tiles = [].slice.call(document.querySelectorAll('.grid .tile'));
 
-  grid.addEventListener('click', function (e) {
+  grids.forEach(function (grid) { grid.addEventListener('click', function (e) {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var tile = e.target.closest('.tile');
     if (!tile || !tile.getAttribute('href')) return;
     e.preventDefault();
     leave(tile, tile.getAttribute('href'));
-  });
+  }); });
 
   function leave(tile, href) {
     document.body.classList.add('is-leaving');

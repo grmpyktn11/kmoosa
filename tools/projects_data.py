@@ -23,14 +23,14 @@ PROJECTS = [
    links=[('LIVE SITE','https://grmpyktn11.github.io/big-red-flags/'),
           ('GITHUB','https://github.com/grmpyktn11/big-red-flags')]),
 
- dict(slug='company-store', title='Company Store', year='NOV 2026', kind='WEB',
+ dict(slug='company-store', teach=True, title='Company Store', year='NOV 2026', kind='WEB',
    stack='REACT · TYPESCRIPT · EXPRESS · SHOPIFY STOREFRONT API',
    kao='⋆.˚🛍️ ₊˚⊹',
    blurb='A minimal order form in front of Shopify: employees pick merch, then check out on Shopify&rsquo;s hosted checkout.',
    rant='A small internal store. Employees pick items and quantities on a plain React order form, and the Express server turns that into a Shopify cart and hands back the hosted checkout. Shopify owns the cart, the payment and the order; Shopify Flow sends the confirmation email.\n\nThe whole point was to write as little commerce code as possible. The server is the only thing that holds a Storefront token, and the client never talks to Shopify directly. The demo runs against mock products.',
    links=[]),
 
- dict(slug='api-vs-local', title='API vs Local', year='SEP 2026', kind='DEMO',
+ dict(slug='api-vs-local', teach=True, title='API vs Local', year='SEP 2026', kind='DEMO',
    stack='PYTHON · FASTAPI · WEBSOCKETS · SQLITE',
    kao='⋆.˚📡 ₊˚⊹',
    blurb='A fake phone streams motion data to a telemetry app, to show when one request per sample falls over and a file upload or a cache wins.',
